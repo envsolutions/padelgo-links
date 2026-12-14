@@ -1,12 +1,13 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.padelgo.app",
       "sha256_cert_fingerprints": [
-        "TODO_SHA256_EAS_ANDROID_KEYSTORE",
-        "TODO_SHA256_GOOGLE_PLAY_APP_SIGNING"
+        "F9:25:EF:9B:37:73:DC:EA:CE:87:68:8C:5B:91:D7:F1:CD:36:81:0D:67:F3:DD:1C:FA:0F:60:C1:61:7F:0E:4F"
       ]
     }
   }
