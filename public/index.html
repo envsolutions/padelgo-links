@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PádelGo | Abrí tu invitación en la app</title>
+    <meta
+      name="description"
+      content="Sumate a PádelGo: conectá con amigos, reservá canchas, inscribite en torneos y comprá equipamiento en tu club."
+    />
+    <!-- Meta tags Open Graph propios de PádelGo -->
+    <meta property="og:site_name" content="PádelGo" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PádelGo — Te compartieron un enlace" />
+    <meta
+      property="og:description"
+      content="Tocá para abrir directamente en la app PádelGo o descargarla desde la tienda oficial."
+    />
+    <meta name="theme-color" content="#090D16" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #090d16;
+        --card: #111827;
+        --border: rgba(255, 255, 255, 0.1);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #10b981;
+        --accent-hover: #059669;
+        --secondary: #1e293b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: radial-gradient(circle at top, #122038 0%, var(--bg) 60%);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 420px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 28px 24px;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      }
+      .badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.14);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        color: #34d399;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      h1 {
+        margin: 0 0 10px;
+        font-size: 22px;
+        line-height: 1.25;
+      }
+      p {
+        margin: 0 0 22px;
+        color: var(--muted);
+        font-size: 14.5px;
+        line-height: 1.5;
+      }
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 13px 18px;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: background 0.18s ease, transform 0.12s ease;
+      }
+      .btn:active {
+        transform: scale(0.99);
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #ffffff;
+      }
+      .btn-primary:hover {
+        background: var(--accent-hover);
+      }
+      .btn-secondary {
+        background: var(--secondary);
+        color: var(--text);
+        border-color: var(--border);
+      }
+      .hint {
+        margin-top: 16px;
+        margin-bottom: 0;
+        font-size: 12px;
+        color: #64748b;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="badge" id="bridge-badge">PádelGo</div>
+      <h1 id="bridge-title">Abrí este enlace en PádelGo</h1>
+      <p id="bridge-desc">
+        Si ya tenés la app instalada, abrila directamente. Si todavía no la descargaste, instalala desde la tienda oficial.
+      </p>
+      <div class="actions" id="bridge-actions"></div>
+      <p class="hint" id="bridge-hint">
+        Si acabás de instalar PádelGo por primera vez, volvé a tocar este enlace desde WhatsApp para ir directo al destino.
+      </p>
+    </main>
+
+    <script>
+      (function () {
+        var CONFIG = {
+          androidPackage: "com.padelgo.app",
+          appScheme: "padelgo://",
+          playStoreUrl: "https://play.google.com/store/apps/details?id=com.padelgo.app",
+          // TODO(producción): reemplazar TODO_APPLE_APP_ID por el App Store ID numérico real cuando esté disponible
+          appStoreUrl: "https://apps.apple.com/app/idTODO_APPLE_APP_ID"
+        };
+
+        var ua = navigator.userAgent || "";
+        var isAndroid = /android/i.test(ua);
+        var isIOS = /iphone|ipad|ipod/i.test(ua);
+
+        var pathname = window.location.pathname || "/";
+        var search = window.location.search || "";
+        var params = new URLSearchParams(search);
+
+        var badgeEl = document.getElementById("bridge-badge");
+        var titleEl = document.getElementById("bridge-title");
+        var descEl = document.getElementById("bridge-desc");
+        var actionsEl = document.getElementById("bridge-actions");
+
+        // Personalización segura usando textContent (sin innerHTML para evitar XSS)
+        if (pathname.indexOf("/invite/friend") === 0) {
+          var inviterName = (params.get("name") || "").trim();
+          var inviterUsername = (params.get("username") || "").trim().replace(/^@/, "");
+          badgeEl.textContent = "Invitación de amistad";
+          titleEl.textContent = inviterName
+            ? inviterName + " te invitó a su comunidad en PádelGo"
+            : "Te invitaron a sumarte a PádelGo";
+          descEl.textContent = inviterUsername
+            ? "Abrí la app para conectar con @" + inviterUsername + " o descargá PádelGo desde la tienda oficial."
+            : "Abrí la app para aceptar la invitación de amistad o descargá PádelGo desde la tienda oficial.";
+        } else if (pathname.indexOf("/invite/match") === 0) {
+          badgeEl.textContent = "Invitación a partido";
+          titleEl.textContent = "Te convocaron a un partido en PádelGo";
+          descEl.textContent = "Abrí la app para ver los detalles de la cancha y confirmar tu lugar.";
+        } else if (pathname.indexOf("/p/") === 0) {
+          badgeEl.textContent = "Tienda PádelGo";
+          titleEl.textContent = "Mirá este artículo en PádelGo";
+          descEl.textContent = "Abrí la app para ver el precio, disponibilidad y comprar en el club.";
+        }
+
+        var cleanRelative = (pathname + search).replace(/^\/+/, "");
+        var nativeSchemeUrl = CONFIG.appScheme + cleanRelative;
+        var androidIntentUrl =
+          "intent://" +
+          window.location.host +
+          pathname +
+          search +
+          "#Intent;scheme=https;package=" +
+          CONFIG.androidPackage +
+          ";S.browser_fallback_url=" +
+          encodeURIComponent(CONFIG.playStoreUrl) +
+          ";end";
+
+        function addButton(label, href, primary) {
+          var a = document.createElement("a");
+          a.className = "btn " + (primary ? "btn-primary" : "btn-secondary");
+          a.textContent = label;
+          a.href = href;
+          if (/^https?:\/\//i.test(href)) {
+            a.rel = "noopener noreferrer";
+          }
+          actionsEl.appendChild(a);
+        }
+
+        if (isAndroid) {
+          addButton("Abrir en PádelGo", androidIntentUrl, true);
+          addButton("Descargar en Google Play", CONFIG.playStoreUrl, false);
+        } else if (isIOS) {
+          // En iOS no disparamos padelgo:// automático para evitar el diálogo de error de Safari si no está instalada
+          addButton("Descargar en App Store", CONFIG.appStoreUrl, true);
+          addButton("Ya tengo PádelGo instalada", nativeSchemeUrl, false);
+        } else {
+          addButton("Descargar en Google Play", CONFIG.playStoreUrl, true);
+          addButton("Descargar en App Store", CONFIG.appStoreUrl, false);
+        }
+      })();
+    </script>
+  </body>
+</html>

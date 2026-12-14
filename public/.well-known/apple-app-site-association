@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["TODO_APPLE_TEAM_ID.com.padelgo.app"],
+        "appID": "TODO_APPLE_TEAM_ID.com.padelgo.app",
+        "paths": ["/p/*", "/invite/*"],
+        "components": [
+          { "/": "/p/*" },
+          { "/": "/invite/*" }
+        ]
+      }
+    ]
+  }
+}
