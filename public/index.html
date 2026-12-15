@@ -9,6 +9,8 @@
       content="Sumate a PádelGo: conectá con amigos, reservá canchas, inscribite en torneos y comprá equipamiento en tu club."
     />
     <!-- Meta tags Open Graph propios de PádelGo -->
+    <link rel="canonical" href="https://padelgo-links.netlify.app" />
+    <meta property="og:url" content="https://padelgo-links.netlify.app" />
     <meta property="og:site_name" content="PádelGo" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="PádelGo — Te compartieron un enlace" />
@@ -135,6 +137,7 @@
     <script>
       (function () {
         var CONFIG = {
+          publicHost: "padelgo-links.netlify.app",
           androidPackage: "com.padelgo.app",
           appScheme: "padelgo://",
           playStoreUrl: "https://play.google.com/store/apps/details?id=com.padelgo.app",
@@ -176,11 +179,12 @@
           descEl.textContent = "Abrí la app para ver el precio, disponibilidad y comprar en el club.";
         }
 
+        var targetHost = window.location.host || CONFIG.publicHost;
         var cleanRelative = (pathname + search).replace(/^\/+/, "");
         var nativeSchemeUrl = CONFIG.appScheme + cleanRelative;
         var androidIntentUrl =
           "intent://" +
-          window.location.host +
+          targetHost +
           pathname +
           search +
           "#Intent;scheme=https;package=" +

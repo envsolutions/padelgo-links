@@ -2,6 +2,9 @@
 
 Sitio puente público y archivos de verificación del sistema operativo (`.well-known`) para **PádelGo**, completamente independiente del panel Super Admin (`padelgo-admin`).
 
+- **Dominio activo en Netlify:** `https://padelgo-links.netlify.app`
+- **Package Android:** `com.padelgo.app`
+
 ---
 
 ## 1. Obtener el SHA-256 de Android desde EAS Credentials
@@ -29,17 +32,17 @@ Cuando dispongas de Apple Developer Team ID y App Store Connect ID:
 
 ---
 
-## 3. Despliegue en Netlify
+## 3. Despliegue en Netlify (`https://padelgo-links.netlify.app`)
 
-1. Creá un nuevo sitio en Netlify conectado a este repositorio (`envsolutions/padelgo-links`).
+1. Sitio en Netlify conectado a este repositorio (`envsolutions/padelgo-links`).
 2. Configuración de build (ya definida en `netlify.toml`):
    - **Base directory:** *(vacío)*
    - **Build command:** *(vacío — sitio estático)*
    - **Publish directory:** `public`
 3. Verificá que ambos archivos respondan `200 OK` con `Content-Type: application/json` y sin redirecciones:
    ```bash
-   curl -i https://<TU_DOMINIO>/.well-known/assetlinks.json
-   curl -i https://<TU_DOMINIO>/.well-known/apple-app-site-association
+   curl -i https://padelgo-links.netlify.app/.well-known/assetlinks.json
+   curl -i https://padelgo-links.netlify.app/.well-known/apple-app-site-association
    ```
 4. En un dispositivo Android conectado por ADB, validá la verificación automática de App Links:
    ```bash
